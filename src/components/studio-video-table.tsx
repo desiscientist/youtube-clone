@@ -134,7 +134,7 @@ function StudioRow({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <Link
-                className="line-clamp-2 font-semibold hover:text-accent"
+                className="line-clamp-2 font-semibold"
                 href={`/watch?v=${video.id}`}
               >
                 {video.title}

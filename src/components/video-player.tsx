@@ -512,7 +512,7 @@ export function VideoPlayer({
           <div className="flex min-w-0 items-center gap-1">
             <Button
               aria-label={playing ? "Pause" : "Play"}
-              className="size-9 text-white hover:bg-white/15 hover:text-white"
+              className="size-8 text-white hover:bg-white/15 hover:text-white sm:size-9"
               onClick={togglePlayback}
               size="icon"
               variant="ghost"
@@ -525,7 +525,7 @@ export function VideoPlayer({
             </Button>
             <Button
               aria-label={muted ? "Unmute" : "Mute"}
-              className="size-9 text-white hover:bg-white/15 hover:text-white"
+              className="size-8 text-white hover:bg-white/15 hover:text-white sm:size-9"
               onClick={() => setMuted((value) => !value)}
               size="icon"
               variant="ghost"
@@ -551,7 +551,7 @@ export function VideoPlayer({
               type="range"
               value={volume}
             />
-            <span className="ml-1 whitespace-nowrap text-xs tabular-nums sm:text-sm">
+            <span className="ml-1 shrink-0 whitespace-nowrap text-xs tabular-nums sm:text-sm">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
             {currentChapter && (
@@ -567,7 +567,7 @@ export function VideoPlayer({
             </label>
             <select
               aria-label="Playback speed"
-              className="max-w-[72px] cursor-pointer bg-transparent px-1 text-xs outline-none hover:bg-white/10 sm:px-2 sm:text-sm"
+              className="max-w-[72px] cursor-pointer appearance-none bg-transparent px-1 text-xs outline-none hover:bg-white/10 sm:appearance-auto sm:px-2 sm:text-sm"
               id="playback-speed"
               onChange={(event) => {
                 const rate = Number(event.target.value);
@@ -578,7 +578,7 @@ export function VideoPlayer({
             >
               {playbackRates.map((rate) => (
                 <option className="bg-neutral-900" key={rate} value={rate}>
-                  {rate === 1 ? "Normal" : `${rate}×`}
+                  {`${rate}×`}
                 </option>
               ))}
             </select>
@@ -587,7 +587,7 @@ export function VideoPlayer({
             </label>
             <select
               aria-label="Video quality"
-              className="max-w-[78px] cursor-pointer bg-transparent px-1 text-xs outline-none hover:bg-white/10 sm:px-2 sm:text-sm"
+              className="max-w-[78px] cursor-pointer appearance-none bg-transparent px-1 text-xs outline-none hover:bg-white/10 sm:appearance-auto sm:px-2 sm:text-sm"
               id="video-quality"
               onChange={(event) => setQuality(event.target.value)}
               value={quality}
@@ -619,7 +619,7 @@ export function VideoPlayer({
                 captionsEnabled ? "Turn captions off" : "Turn captions on"
               }
               className={cn(
-                "size-9 text-white hover:bg-white/15 hover:text-white",
+                "size-8 text-white hover:bg-white/15 hover:text-white sm:size-9",
                 captionsEnabled && "text-accent",
               )}
               onClick={toggleCaptions}
@@ -631,7 +631,7 @@ export function VideoPlayer({
             </Button>
             <Button
               aria-label="Picture in picture"
-              className="hidden size-9 text-white hover:bg-white/15 hover:text-white sm:inline-flex"
+              className="hidden size-8 text-white hover:bg-white/15 hover:text-white sm:inline-flex sm:size-9"
               onClick={() => void togglePictureInPicture()}
               size="icon"
               variant="ghost"
@@ -640,7 +640,7 @@ export function VideoPlayer({
             </Button>
             <Button
               aria-label={theater ? "Exit theater mode" : "Theater mode"}
-              className="hidden size-9 text-white hover:bg-white/15 hover:text-white sm:inline-flex"
+              className="hidden size-8 text-white hover:bg-white/15 hover:text-white sm:inline-flex sm:size-9"
               onClick={() => {
                 setTheater((value) => {
                   onTheaterChange?.(!value);
@@ -654,7 +654,7 @@ export function VideoPlayer({
             </Button>
             <Button
               aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
-              className="size-9 text-white hover:bg-white/15 hover:text-white"
+              className="size-8 text-white hover:bg-white/15 hover:text-white sm:size-9"
               onClick={() => void toggleFullscreen()}
               size="icon"
               variant="ghost"

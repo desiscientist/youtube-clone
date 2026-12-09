@@ -47,7 +47,7 @@ export function AutoplaySwitch({
       <button
         aria-checked={enabled}
         className={cn(
-          "relative h-5 w-9 rounded-full transition-colors",
+          "relative h-5 w-9 shrink-0 rounded-full transition-colors",
           enabled ? "bg-accent" : "bg-surface-muted ring-1 ring-border",
         )}
         onClick={() => onChange(!enabled)}
@@ -56,7 +56,7 @@ export function AutoplaySwitch({
       >
         <span
           className={cn(
-            "absolute top-0.5 size-4 rounded-full bg-white shadow transition-transform",
+            "absolute left-0 top-0.5 size-4 rounded-full bg-white shadow transition-transform",
             enabled ? "translate-x-[18px]" : "translate-x-0.5",
           )}
         />
@@ -140,7 +140,7 @@ export function PlaylistPanel({ playlist }: { playlist: WatchPlaylist }) {
     >
       <div className="bg-surface-muted px-4 py-3">
         <Link
-          className="inline-flex items-center gap-2 font-semibold hover:text-accent"
+          className="inline-flex items-center gap-2 font-semibold"
           href={`/playlist/${playlist.id}`}
         >
           <ListVideo size={17} /> {playlist.name}

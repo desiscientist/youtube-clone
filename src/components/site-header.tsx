@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import {
   LogOut,
@@ -32,10 +33,36 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
   const displayName =
     session?.user?.name || session?.user?.email || "Your account";
   const avatarInitial = displayName.slice(0, 1).toLocaleUpperCase();
+  const accountMenuRef = useRef<HTMLDetailsElement>(null);
+  const pathname = usePathname();
+
+  // <details> stays open on its own: close it on Escape, an outside click,
+  // or navigation.
+  useEffect(() => {
+    function close() {
+      if (accountMenuRef.current) accountMenuRef.current.open = false;
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (!accountMenuRef.current?.contains(event.target as Node)) close();
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") close();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (accountMenuRef.current) accountMenuRef.current.open = false;
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-3 bg-background/95 px-3 backdrop-blur md:px-6">
-      <div className="flex min-w-[190px] items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3 md:min-w-[190px]">
         <Button
           aria-label="Toggle sidebar"
           className="hidden text-foreground md:inline-flex"
@@ -110,8 +137,8 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
           </Link>
         )}
         <NotificationsMenu signedIn={Boolean(session)} />
-        <ThemeToggle />
-        <details className="group relative ml-1">
+        <ThemeToggle className="hidden sm:inline-flex" />
+        <details className="group relative ml-1" ref={accountMenuRef}>
           <summary
             aria-label="Open account menu"
             className={cn(
@@ -153,6 +180,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
                 <Link className="menu-item" href="/studio">
                   <Settings size={17} /> Creator studio
                 </Link>
+                <ThemeToggle className="sm:hidden" variant="menu" />
                 <button
                   className="menu-item w-full"
                   onClick={() => signOut({ callbackUrl: "/" })}
@@ -173,6 +201,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
                 >
                   Sign in
                 </Link>
+                <ThemeToggle className="-mx-2 mt-3 sm:hidden" variant="menu" />
               </div>
             )}
           </div>

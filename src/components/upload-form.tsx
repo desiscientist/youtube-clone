@@ -308,7 +308,7 @@ export function UploadForm() {
     stage === "saving" || stage === "uploading" || stage === "processing";
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 pb-24 sm:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
       <div className="mb-8">
         <p className="text-sm font-medium text-accent">Creator tools</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">
@@ -650,6 +650,6 @@ export function UploadForm() {
           </section>
         </form>
       )}
-    </main>
+    </div>
   );
 }

@@ -286,10 +286,7 @@ function CommentItem({
     comment.isCreator && "rounded-full bg-surface-muted px-2 py-0.5",
   );
   const authorName = comment.author.handle ? (
-    <Link
-      className={cn(nameClass, "hover:text-accent")}
-      href={`/channel/${comment.author.handle}`}
-    >
+    <Link className={nameClass} href={`/channel/${comment.author.handle}`}>
       {comment.author.name}
     </Link>
   ) : (

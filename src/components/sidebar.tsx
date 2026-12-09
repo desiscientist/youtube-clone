@@ -11,7 +11,6 @@ import {
   House,
   ListVideo,
   Music2,
-  PanelLeftClose,
   PlaySquare,
   ThumbsUp,
   Trophy,
@@ -46,10 +45,9 @@ const exploreLinks: NavLink[] = [
 
 type SidebarProps = {
   collapsed: boolean;
-  onCollapse: () => void;
 };
 
-export function Sidebar({ collapsed, onCollapse }: SidebarProps) {
+export function Sidebar({ collapsed }: SidebarProps) {
   return (
     <aside
       className={cn(
@@ -58,18 +56,6 @@ export function Sidebar({ collapsed, onCollapse }: SidebarProps) {
       )}
     >
       <nav className="px-3 py-3">
-        <div className="mb-2 flex justify-end">
-          {!collapsed && (
-            <button
-              aria-label="Collapse sidebar"
-              className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-muted hover:text-foreground"
-              onClick={onCollapse}
-              title="Collapse sidebar"
-            >
-              <PanelLeftClose size={19} />
-            </button>
-          )}
-        </div>
         <NavGroup collapsed={collapsed} links={primaryLinks} />
         <div className="my-3 border-t border-border" />
         <h2

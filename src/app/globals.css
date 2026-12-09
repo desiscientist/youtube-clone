@@ -79,6 +79,73 @@ button {
   }
 }
 
+/* 3D tilt cards (components/tilt-3d.tsx). */
+.tilt-3d-stage {
+  perspective: 900px;
+}
+
+.tilt-3d {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.tilt-3d[data-tilting] {
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(24px);
+  transition-duration: 0.12s;
+}
+
+.tilt-3d [data-depth] {
+  transform: translateZ(36px);
+}
+
+.tilt-3d-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgb(255 255 255 / 0.22),
+    transparent 55%
+  );
+}
+
+.tilt-3d[data-tilting] .tilt-3d-glare {
+  opacity: 1;
+}
+
+.tilt-3d[data-tilting] > a:first-child {
+  box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.55);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tilt-3d,
+  .tilt-3d[data-tilting],
+  .tilt-3d [data-depth] {
+    transform: none;
+  }
+  .tilt-3d-glare {
+    display: none;
+  }
+}
+
+/* 3D featured carousel (components/featured-carousel.tsx). */
+.carousel-3d-slide {
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.7s,
+    filter 0.7s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

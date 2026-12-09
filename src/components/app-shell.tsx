@@ -25,7 +25,7 @@ export function AppShell({ children, initialQuery, className }: AppShellProps) {
         initialQuery={initialQuery}
         onSidebarToggle={() => setCollapsed((value) => !value)}
       />
-      <Sidebar collapsed={collapsed} onCollapse={() => setCollapsed(true)} />
+      <Sidebar collapsed={collapsed} />
       <main
         className={cn(
           "min-h-[calc(100vh-64px)] pb-24 transition-[padding] duration-200",

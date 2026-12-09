@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Tilt3D } from "@/components/tilt-3d";
 import { WatchLaterButton } from "@/components/watch-later-button";
 import type { VideoCardData } from "@/lib/videos";
 
@@ -17,7 +18,7 @@ export function VideoCard({
     href ?? (video.isShort ? `/shorts/${video.id}` : `/watch?v=${video.id}`);
   return (
     <article className="group min-w-0">
-      <div className="relative">
+      <Tilt3D>
         <Link
           aria-label={`Watch ${video.title}`}
           className="relative block aspect-video overflow-hidden rounded-xl bg-surface-muted sm:rounded-2xl"
@@ -47,11 +48,13 @@ export function VideoCard({
             </span>
           )}
         </Link>
-        <WatchLaterButton
-          className="absolute right-2 top-2 opacity-100 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover:opacity-100 [&[aria-pressed=true]]:opacity-100"
-          videoId={video.id}
-        />
-      </div>
+        <div className="absolute right-2 top-2" data-depth>
+          <WatchLaterButton
+            className="opacity-100 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover:opacity-100 [&[aria-pressed=true]]:opacity-100"
+            videoId={video.id}
+          />
+        </div>
+      </Tilt3D>
       <div className="mt-3 flex items-start gap-3">
         <Link
           aria-hidden="true"
@@ -68,7 +71,7 @@ export function VideoCard({
         </Link>
         <div className="min-w-0 flex-1">
           <Link
-            className="line-clamp-2 text-[15px] font-semibold leading-5 tracking-[-0.15px] hover:text-accent"
+            className="line-clamp-2 text-[15px] font-semibold leading-5 tracking-[-0.15px]"
             href={watchHref}
           >
             {video.title}
@@ -173,7 +176,7 @@ export function VideoRow({
       </div>
       <div className="min-w-0 flex-1">
         <Link
-          className="line-clamp-2 text-lg font-semibold leading-6 hover:text-accent"
+          className="line-clamp-2 text-lg font-semibold leading-6"
           href={watchHref}
         >
           {video.title}

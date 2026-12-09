@@ -35,7 +35,7 @@ export function PlaylistGrid({
               {playlist.videoCount === 1 ? "video" : "videos"}
             </span>
           </div>
-          <p className="mt-3 line-clamp-2 text-[15px] font-semibold leading-5 group-hover:text-accent">
+          <p className="mt-3 line-clamp-2 text-[15px] font-semibold leading-5">
             {playlist.name}
           </p>
           <p className="mt-1 text-[13px] text-muted">

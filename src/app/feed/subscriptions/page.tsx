@@ -66,7 +66,7 @@ export default async function SubscriptionsPage() {
             {subscriptions.map(({ channel }) => (
               <li key={channel.id}>
                 <Link
-                  className="flex w-20 flex-col items-center gap-2 text-center text-xs hover:text-accent"
+                  className="flex w-20 flex-col items-center gap-2 text-center text-xs"
                   href={`/channel/${channel.handle}`}
                 >
                   <ChannelAvatar

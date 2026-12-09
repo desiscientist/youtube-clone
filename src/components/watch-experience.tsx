@@ -197,12 +197,7 @@ export function WatchExperience({
       <SiteHeader
         onSidebarToggle={() => setSidebarCollapsed((value) => !value)}
       />
-      {!theater && (
-        <Sidebar
-          collapsed={sidebarCollapsed}
-          onCollapse={() => setSidebarCollapsed(true)}
-        />
-      )}
+      {!theater && <Sidebar collapsed={sidebarCollapsed} />}
       <main
         className={cn(
           "min-h-[calc(100vh-64px)] transition-[padding] duration-200",
@@ -307,7 +302,7 @@ export function WatchExperience({
                 )}
                 <div className="min-w-0">
                   <Link
-                    className="block truncate text-sm font-semibold hover:text-accent"
+                    className="block truncate text-sm font-semibold"
                     href={`/channel/${video.channelHandle}`}
                   >
                     {video.channelName}

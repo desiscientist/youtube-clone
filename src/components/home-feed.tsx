@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { FeaturedCarousel } from "@/components/featured-carousel";
 import { ShortsShelf } from "@/components/shorts-shelf";
 import { VideoCard } from "@/components/video-card";
 import { VideoGridSkeleton } from "@/components/video-grid-skeleton";
@@ -78,6 +79,13 @@ export function HomeFeed({
   const videos = (feed.data?.pages ?? []).flatMap((page) =>
     page.videos.filter((video) => !seen.has(video.id) && seen.add(video.id)),
   );
+  // The top of "All" becomes a 3D carousel; those videos leave the grid.
+  const featured =
+    active === "All" && videos.length >= 8
+      ? videos.filter((video) => !video.isShort).slice(0, 7)
+      : [];
+  const featuredIds = new Set(featured.map((video) => video.id));
+  const gridVideos = videos.filter((video) => !featuredIds.has(video.id));
   const visibleShorts =
     active === "All"
       ? shorts
@@ -146,11 +154,13 @@ export function HomeFeed({
           {active === "All" ? "For you" : active}
         </h1>
 
+        {featured.length > 0 && <FeaturedCarousel videos={featured} />}
+
         {visibleShorts.length > 0 && <ShortsShelf shorts={visibleShorts} />}
 
         {videos.length > 0 ? (
           <>
-            <VideoGrid videos={videos} />
+            <VideoGrid videos={gridVideos} />
             <div aria-hidden="true" className="h-px" ref={sentinel} />
             {isFetchingNextPage && (
               <div className="mt-8">
