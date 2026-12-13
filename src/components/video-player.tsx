@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
 
 type VideoPlayerProps = {
   title: string;
+  /** Shown until the first frame plays. */
+  poster?: string;
   sourceUrl: string;
   hlsUrl?: string | null;
   sources?: Partial<Record<"360p" | "720p" | "1080p", string>>;
@@ -37,6 +39,11 @@ type VideoPlayerProps = {
   chapters?: Chapter[];
   /** Called when the player goes away, e.g. to hand off to the mini-player. */
   onLeave?: (state: { time: number; playing: boolean }) => void;
+  /**
+   * Gets the underlying <video> element (and null when it goes away), for
+   * code that drives playback from outside, like watch parties.
+   */
+  onVideoElement?: (element: HTMLVideoElement | null) => void;
 };
 
 const PROGRESS_SAVE_INTERVAL_SECONDS = 10;
@@ -56,6 +63,7 @@ function formatTime(seconds: number) {
 
 export function VideoPlayer({
   title,
+  poster,
   sourceUrl,
   hlsUrl,
   sources = {},
@@ -68,6 +76,7 @@ export function VideoPlayer({
   autoPlay = false,
   chapters = [],
   onLeave,
+  onVideoElement,
 }: VideoPlayerProps) {
   const playerRef = useRef<HTMLDivElement>(null);
   const pendingStartRef = useRef(startAt);
@@ -179,6 +188,13 @@ export function VideoPlayer({
         });
       }
     };
+  }, []);
+
+  const onVideoElementRef = useRef(onVideoElement);
+  onVideoElementRef.current = onVideoElement;
+  useEffect(() => {
+    onVideoElementRef.current?.(videoRef.current);
+    return () => onVideoElementRef.current?.(null);
   }, []);
 
   // Clicking a timestamp in the description or comments jumps here.
@@ -361,6 +377,7 @@ export function VideoPlayer({
       <video
         aria-label={title}
         className="size-full object-contain"
+        poster={poster}
         onClick={togglePlayback}
         onDurationChange={(event) =>
           setDuration(event.currentTarget.duration || 0)

@@ -23,6 +23,10 @@ export const RATE_LIMITS = {
   report: { limit: 10, windowMs: 60 * 60 * 1000 },
   upload: { limit: 20, windowMs: 60 * 60 * 1000 },
   playlist: { limit: 60, windowMs: 60 * 1000 },
+  partyCreate: { limit: 20, windowMs: 60 * 60 * 1000 },
+  partyChat: { limit: 15, windowMs: 15 * 1000 },
+  partyReaction: { limit: 25, windowMs: 10 * 1000 },
+  partyPlayback: { limit: 30, windowMs: 10 * 1000 },
 } satisfies Record<string, Rule>;
 
 export type RateLimitName = keyof typeof RATE_LIMITS;

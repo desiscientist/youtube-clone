@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MorphLink } from "@/components/video-morph";
 import { cn } from "@/lib/utils";
 import type { VideoCardData } from "@/lib/videos";
 
@@ -91,8 +91,9 @@ export function FeaturedCarousel({ videos }: { videos: VideoCardData[] }) {
               }}
             >
               {isActive ? (
-                <Link
+                <MorphLink
                   className="group relative block size-full overflow-hidden rounded-2xl bg-surface-muted shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] sm:rounded-3xl"
+                  data-morph-source
                   href={`/watch?v=${video.id}`}
                 >
                   <SlideImage video={video} />
@@ -107,7 +108,7 @@ export function FeaturedCarousel({ videos }: { videos: VideoCardData[] }) {
                   <span className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-accent text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Play fill="currentColor" size={20} />
                   </span>
-                </Link>
+                </MorphLink>
               ) : (
                 <button
                   className="relative block size-full overflow-hidden rounded-2xl bg-surface-muted sm:rounded-3xl"

@@ -23,6 +23,8 @@ import {
 } from "@/components/up-next";
 import { VideoCard } from "@/components/video-card";
 import { VideoPlayer } from "@/components/video-player";
+import { WatchTogetherButton } from "@/components/watch-party/watch-together-button";
+import { isMorphing, useMorphArrival } from "@/components/video-morph";
 import { Button } from "@/components/ui/button";
 import { redirectToLogin } from "@/lib/login-redirect";
 import { parseChapters } from "@/lib/rich-text";
@@ -99,6 +101,9 @@ export function WatchExperience({
   );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [theater, setTheater] = useState(false);
+  // Arriving by thumbnail morph: the morph is the entrance, so skip the rise.
+  const [rise] = useState(() => !isMorphing());
+  useMorphArrival();
   const [viewCount, setViewCount] = useState(video.viewCount);
   const [copied, setCopied] = useState(false);
 
@@ -221,7 +226,12 @@ export function WatchExperience({
                   className="player-glow"
                   style={{ backgroundImage: `url("${video.thumbnailUrl}")` }}
                 />
-                <div className="player-rise">
+                <div
+                  className={cn(
+                    "player-rise video-hero",
+                    rise && "player-enter",
+                  )}
+                >
                   <VideoPlayer
                     autoPlay
                     captionsUrl={video.captionsUrl}
@@ -233,6 +243,7 @@ export function WatchExperience({
                     }}
                     onProgress={saveProgress}
                     onTheaterChange={setTheater}
+                    poster={video.thumbnailUrl}
                     chapters={chapters}
                     onLeave={({ time, playing }) => {
                       // Still playing when leaving the page: keep going small.
@@ -260,7 +271,7 @@ export function WatchExperience({
                 )}
               </div>
             ) : (
-              <div className="grid aspect-video place-items-center rounded-2xl bg-surface-muted p-6 text-center">
+              <div className="video-hero grid aspect-video place-items-center rounded-2xl bg-surface-muted p-6 text-center">
                 <div className="max-w-lg">
                   <p className="text-lg font-semibold">
                     {video.status === "PROCESSING"
@@ -283,11 +294,17 @@ export function WatchExperience({
               </div>
             )}
 
-            <h1 className="mt-4 text-xl font-bold leading-7 tracking-tight sm:text-2xl">
+            <h1
+              className="enter-up mt-4 text-xl font-bold leading-7 tracking-tight sm:text-2xl"
+              style={{ "--enter-i": 1 } as React.CSSProperties}
+            >
               {video.title}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <div
+              className="enter-up mt-4 flex flex-wrap items-center justify-between gap-4"
+              style={{ "--enter-i": 2 } as React.CSSProperties}
+            >
               <div className="flex min-w-0 items-center gap-3">
                 {video.channelAvatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -348,6 +365,12 @@ export function WatchExperience({
                   {copied ? <Check size={17} /> : <Share2 size={17} />}
                   {copied ? "Copied" : "Share"}
                 </Button>
+                {video.status === "READY" && video.visibility !== "PRIVATE" && (
+                  <WatchTogetherButton
+                    signedIn={social.signedIn}
+                    videoId={video.id}
+                  />
+                )}
                 <SaveToPlaylist signedIn={social.signedIn} videoId={video.id} />
                 {!isOwner && (
                   <MoreMenu
@@ -367,7 +390,10 @@ export function WatchExperience({
               </div>
             </div>
 
-            <details className="mt-4 rounded-2xl bg-surface-muted p-4">
+            <details
+              className="enter-up mt-4 rounded-2xl bg-surface-muted p-4"
+              style={{ "--enter-i": 3 } as React.CSSProperties}
+            >
               <summary className="cursor-pointer list-none text-sm font-medium [&::-webkit-details-marker]:hidden">
                 <span className="font-semibold">{viewCount}</span>
                 <span className="mx-2 text-muted">·</span>
@@ -407,7 +433,14 @@ export function WatchExperience({
               </p>
             </details>
 
-            {video.status === "READY" && <CommentsSection videoId={video.id} />}
+            {video.status === "READY" && (
+              <div
+                className="enter-up"
+                style={{ "--enter-i": 4 } as React.CSSProperties}
+              >
+                <CommentsSection videoId={video.id} />
+              </div>
+            )}
             {reporting && (
               <ReportDialog
                 onClose={() => setReporting(false)}
@@ -419,7 +452,10 @@ export function WatchExperience({
           {!theater && (
             <aside aria-label="Recommended videos" className="min-w-0">
               {playlist && <PlaylistPanel playlist={playlist} />}
-              <div className="mb-4 flex items-center justify-between gap-3">
+              <div
+                className="enter-up mb-4 flex items-center justify-between gap-3"
+                style={{ "--enter-i": 2 } as React.CSSProperties}
+              >
                 <h2 className="font-semibold">Up next</h2>
                 <div className="flex items-center gap-4">
                   <AutoplaySwitch enabled={autoplay} onChange={setAutoplay} />
@@ -432,8 +468,18 @@ export function WatchExperience({
                 </div>
               </div>
               <div className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-1">
-                {recommendations.map((recommendation) => (
-                  <VideoCard key={recommendation.id} video={recommendation} />
+                {recommendations.map((recommendation, index) => (
+                  <div
+                    className="enter-up"
+                    key={recommendation.id}
+                    style={
+                      {
+                        "--enter-i": 3 + Math.min(index, 7),
+                      } as React.CSSProperties
+                    }
+                  >
+                    <VideoCard video={recommendation} />
+                  </div>
                 ))}
               </div>
             </aside>

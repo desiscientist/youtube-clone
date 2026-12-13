@@ -78,8 +78,11 @@ function MiniPlayer({
   const { open } = useMiniPlayer();
   const element = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
-  // The watch and Shorts pages have their own player.
-  const hidden = pathname === "/watch" || pathname.startsWith("/shorts");
+  // The watch, Shorts, and watch-party pages have their own player.
+  const hidden =
+    pathname === "/watch" ||
+    pathname.startsWith("/shorts") ||
+    pathname.startsWith("/party");
 
   useEffect(() => {
     const player = element.current;

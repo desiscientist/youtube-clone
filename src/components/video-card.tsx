@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Tilt3D } from "@/components/tilt-3d";
+import { MorphLink } from "@/components/video-morph";
 import { WatchLaterButton } from "@/components/watch-later-button";
 import type { VideoCardData } from "@/lib/videos";
 
@@ -19,9 +20,10 @@ export function VideoCard({
   return (
     <article className="group min-w-0">
       <Tilt3D>
-        <Link
+        <MorphLink
           aria-label={`Watch ${video.title}`}
           className="relative block aspect-video overflow-hidden rounded-xl bg-surface-muted sm:rounded-2xl"
+          data-morph-source
           href={watchHref}
         >
           <div
@@ -47,7 +49,7 @@ export function VideoCard({
               />
             </span>
           )}
-        </Link>
+        </MorphLink>
         <div className="absolute right-2 top-2" data-depth>
           <WatchLaterButton
             className="opacity-100 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover:opacity-100 [&[aria-pressed=true]]:opacity-100"
@@ -70,12 +72,12 @@ export function VideoCard({
           />
         </Link>
         <div className="min-w-0 flex-1">
-          <Link
+          <MorphLink
             className="line-clamp-2 text-[15px] font-semibold leading-5 tracking-[-0.15px]"
             href={watchHref}
           >
             {video.title}
-          </Link>
+          </MorphLink>
           <Link
             className="mt-1.5 block truncate text-[13px] leading-5 text-muted hover:text-foreground"
             href={`/channel/${video.channelHandle}`}
@@ -146,9 +148,10 @@ export function VideoRow({
   return (
     <article className="group flex flex-col gap-3 sm:flex-row sm:gap-4">
       <div className="relative w-full shrink-0 sm:w-[360px]">
-        <Link
+        <MorphLink
           aria-label={`Watch ${video.title}`}
           className="relative block aspect-video overflow-hidden rounded-xl bg-surface-muted"
+          data-morph-source
           href={watchHref}
         >
           <div
@@ -168,19 +171,19 @@ export function VideoRow({
               />
             </span>
           )}
-        </Link>
+        </MorphLink>
         <WatchLaterButton
           className="absolute right-2 top-2 opacity-100 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover:opacity-100 [&[aria-pressed=true]]:opacity-100"
           videoId={video.id}
         />
       </div>
       <div className="min-w-0 flex-1">
-        <Link
+        <MorphLink
           className="line-clamp-2 text-lg font-semibold leading-6"
           href={watchHref}
         >
           {video.title}
-        </Link>
+        </MorphLink>
         <p className="mt-1 text-xs text-muted">
           {video.views} <span aria-hidden="true">·</span> {video.posted}
         </p>

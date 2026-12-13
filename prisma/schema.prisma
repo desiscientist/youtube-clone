@@ -55,6 +55,7 @@ model User {
   sentNotifications Notification[] @relation("NotificationActor")
   reports           Report[]       @relation("ReportReporter")
   resolvedReports   Report[]       @relation("ReportResolver")
+  hostedParties     WatchParty[]
 }
 
 model Channel {
@@ -105,6 +106,7 @@ model Video {
   views         View[]
   notifications Notification[]
   reports       Report[]
+  watchParties  WatchParty[]
 
   @@index([channelId, createdAt])
   @@index([visibility, status, createdAt])
@@ -327,4 +329,26 @@ model Report {
   @@index([status, createdAt])
   @@index([reporterId, videoId])
   @@index([reporterId, commentId])
+}
+
+/// A group watching one video in sync. Live state (playback, who's here,
+/// chat) is kept in server memory: see src/lib/watch-party.ts.
+model WatchParty {
+  id        String    @id @default(cuid())
+  /// The short code in the invite link, /party/<code>.
+  code      String    @unique
+  videoId   String
+  hostId    String
+  /// Only the host may play, pause, and seek.
+  hostOnly  Boolean   @default(false)
+  /// Where the video was when nobody was left watching, in seconds, so the
+  /// party picks up there. Live playback is kept in memory.
+  position  Float     @default(0)
+  endedAt   DateTime?
+  createdAt DateTime  @default(now())
+
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  host  User  @relation(fields: [hostId], references: [id], onDelete: Cascade)
+
+  @@index([hostId, createdAt])
 }

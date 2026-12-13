@@ -172,7 +172,11 @@ button {
   border-radius: 16px;
   box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.75);
   transform-origin: 50% 100%;
-  animation: player-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Only when the page wasn't reached by a thumbnail morph. */
+.player-enter {
+  animation: player-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 @keyframes player-rise {
@@ -183,6 +187,88 @@ button {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Opening a video: the clicked thumbnail morphs into the player
+   (components/video-morph.tsx) while the rest of the page builds in. */
+.video-hero {
+  view-transition-name: video-hero;
+}
+
+html[data-morphing] .video-hero {
+  view-transition-name: none;
+}
+
+::view-transition-group(video-hero) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(video-hero),
+::view-transition-new(video-hero) {
+  height: 100%;
+  animation-duration: 0.55s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+.enter-up {
+  animation: enter-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--enter-i, 0) * 60ms + 120ms);
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Watch parties: reactions float up over the video for everyone. */
+.party-reaction {
+  position: absolute;
+  bottom: 14%;
+  left: var(--x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+  animation: party-float 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.party-reaction-name {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.55);
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+}
+
+@keyframes party-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), -240px) scale(0.95);
   }
 }
 
@@ -199,6 +285,31 @@ button {
     scale(calc(1 - var(--shift-abs) * 0.12));
   opacity: calc(1 - var(--shift-abs) * 0.55);
   will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-up,
+  .player-enter {
+    animation: none;
+  }
+
+  /* Reactions still appear, but fade in place instead of flying. */
+  .party-reaction {
+    animation: party-fade 2.6s ease forwards;
+  }
+}
+
+@keyframes party-fade {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

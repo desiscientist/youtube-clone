@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { SessionProvider } from "next-auth/react";
 import { MiniPlayerProvider } from "@/components/mini-player";
+import { PlaybackCoordinator } from "@/components/playback-coordinator";
+import { ActivePartyCard } from "@/components/watch-party/active-party";
 
 export function Providers({
   children,
@@ -25,7 +27,11 @@ export function Providers({
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <SessionProvider>
         <QueryClientProvider client={queryClient}>
-          <MiniPlayerProvider>{children}</MiniPlayerProvider>
+          <MiniPlayerProvider>
+            {children}
+            <ActivePartyCard />
+            <PlaybackCoordinator />
+          </MiniPlayerProvider>
         </QueryClientProvider>
       </SessionProvider>
     </ThemeProvider>
