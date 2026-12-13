@@ -198,7 +198,7 @@ export function SaveToPlaylist({
             )}
           </div>
 
-          {error && <p className="px-2 pt-2 text-xs text-accent">{error}</p>}
+          {error && <p className="px-2 pt-2 text-xs text-danger">{error}</p>}
 
           <div className="mt-2 border-t border-border pt-2">
             {creating ? (
@@ -207,7 +207,7 @@ export function SaveToPlaylist({
                   // eslint-disable-next-line jsx-a11y/no-autofocus
                   autoFocus
                   aria-label="Playlist name"
-                  className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-sky-500"
+                  className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-accent"
                   maxLength={100}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Playlist name"

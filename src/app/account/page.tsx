@@ -25,24 +25,20 @@ export default async function AccountPage() {
         <span className="grid size-14 place-items-center rounded-full bg-accent/10 text-accent">
           <CircleUserRound size={28} />
         </span>
-        <h1 className="mt-5 text-2xl font-bold">Your account</h1>
+        <h1 className="mt-5 text-2xl font-semibold">Your account</h1>
         <p className="mt-2 text-sm text-muted">
           Signed in as {session.user.email}
         </p>
 
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl bg-surface-muted p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">
-              Account name
-            </p>
+            <p className="text-xs font-medium text-muted">Account name</p>
             <p className="mt-2 font-semibold">
               {session.user.name || "Creator"}
             </p>
           </div>
           <div className="rounded-2xl bg-surface-muted p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">
-              Channel
-            </p>
+            <p className="text-xs font-medium text-muted">Channel</p>
             <p className="mt-2 font-semibold">
               {channel?.name || "Your channel"}
             </p>
@@ -53,7 +49,7 @@ export default async function AccountPage() {
         </div>
 
         <Link
-          className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
           href="/studio"
         >
           Open creator studio

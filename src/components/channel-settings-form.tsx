@@ -116,7 +116,7 @@ export function ChannelSettingsForm({ channel }: { channel: ChannelSettings }) {
   }
 
   const field =
-    "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-sky-500";
+    "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent";
 
   return (
     <div className="max-w-3xl">
@@ -231,7 +231,7 @@ export function ChannelSettingsForm({ channel }: { channel: ChannelSettings }) {
         </label>
         <label className="grid gap-1 text-sm font-medium">
           Handle
-          <span className="flex items-center rounded-xl border border-border bg-background focus-within:border-sky-500">
+          <span className="flex items-center rounded-xl border border-border bg-background focus-within:border-accent">
             <span className="pl-3 text-sm text-muted">@</span>
             <input
               className="w-full bg-transparent px-1 py-2 text-sm outline-none"
@@ -267,7 +267,7 @@ export function ChannelSettingsForm({ channel }: { channel: ChannelSettings }) {
               "text-sm",
               message.ok
                 ? "text-emerald-600 dark:text-emerald-400"
-                : "text-accent",
+                : "text-danger",
             )}
             role="status"
           >
@@ -277,7 +277,7 @@ export function ChannelSettingsForm({ channel }: { channel: ChannelSettings }) {
 
         <div className="flex flex-wrap justify-end gap-2">
           <Link
-            className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium hover:bg-surface-muted"
+            className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium hover:bg-surface-muted"
             href={`/channel/${savedHandle}`}
           >
             View channel

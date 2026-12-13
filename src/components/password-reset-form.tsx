@@ -2,7 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, LoaderCircle, Play } from "lucide-react";
+import { CheckCircle2, LoaderCircle } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
@@ -17,12 +18,7 @@ function Card({ children }: { children: React.ReactNode }) {
           className="mb-8 inline-flex items-center gap-2"
           href="/"
         >
-          <span className="grid size-9 place-items-center rounded-xl bg-accent text-white">
-            <Play fill="currentColor" size={18} />
-          </span>
-          <span className="text-xl font-bold tracking-tight">
-            stream<span className="text-accent">box</span>
-          </span>
+          <Logo />
         </Link>
         {children}
       </section>
@@ -33,7 +29,7 @@ function Card({ children }: { children: React.ReactNode }) {
 function ErrorMessage({ children }: { children: React.ReactNode }) {
   return (
     <p
-      className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300"
+      className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
       role="alert"
     >
       {children}
@@ -77,7 +73,7 @@ export function ForgotPasswordForm() {
       {sent ? (
         <>
           <CheckCircle2 className="text-emerald-500" size={36} />
-          <h1 className="mt-4 text-2xl font-bold tracking-tight">
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">
             Check your email
           </h1>
           <p className="mt-2 text-sm leading-6 text-muted">
@@ -93,7 +89,7 @@ export function ForgotPasswordForm() {
         </>
       ) : (
         <>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight">
             Reset your password
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -180,7 +176,7 @@ export function ResetPasswordForm({
   if (!email || !token) {
     return (
       <Card>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight">
           This link is incomplete
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -201,14 +197,14 @@ export function ResetPasswordForm({
       {done ? (
         <>
           <CheckCircle2 className="text-emerald-500" size={36} />
-          <h1 className="mt-4 text-2xl font-bold tracking-tight">
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">
             Password changed
           </h1>
           <p className="mt-2 text-sm text-muted">
             You can now sign in with your new password.
           </p>
           <Link
-            className="mt-6 inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-medium text-white hover:bg-accent/90"
+            className="mt-6 inline-flex h-10 items-center rounded-lg bg-accent px-5 text-sm font-medium text-accent-foreground hover:bg-accent/90"
             href="/login"
           >
             Sign in
@@ -216,7 +212,7 @@ export function ResetPasswordForm({
         </>
       ) : (
         <>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight">
             Choose a new password
           </h1>
           <p className="mt-2 text-sm text-muted">For {email}</p>

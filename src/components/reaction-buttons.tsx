@@ -61,7 +61,7 @@ export function ReactionButtons(props: {
   const { reaction, likeCount, choose } = useVideoReaction(props);
 
   return (
-    <div className="flex h-9 overflow-hidden rounded-full bg-surface-muted">
+    <div className="flex h-9 overflow-hidden rounded-lg bg-surface-muted">
       <Button
         aria-label="Like video"
         aria-pressed={reaction === "like"}

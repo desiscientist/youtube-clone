@@ -74,26 +74,26 @@ export default async function StudioPage() {
           <div className="flex gap-2">
             {channel && (
               <Link
-                className="inline-flex h-10 items-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+                className="inline-flex h-10 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
                 href={`/channel/${channel.handle}`}
               >
                 View channel
               </Link>
             )}
             <Link
-              className="inline-flex h-10 items-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+              className="inline-flex h-10 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
               href="/studio/analytics"
             >
               Analytics
             </Link>
             <Link
-              className="inline-flex h-10 items-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+              className="inline-flex h-10 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
               href="/studio/channel"
             >
               Customize channel
             </Link>
             <Link
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground hover:bg-accent/90"
               href="/upload"
             >
               <Upload size={16} /> Upload
@@ -108,7 +108,7 @@ export default async function StudioPage() {
         {stats.map((stat) => (
           <div className="rounded-2xl bg-surface-muted p-4" key={stat.label}>
             <dt className="text-xs font-medium text-muted">{stat.label}</dt>
-            <dd className="mt-1 text-2xl font-bold tabular-nums">
+            <dd className="mt-1 text-2xl font-semibold tabular-nums">
               {formatCount(stat.value)}
             </dd>
           </div>

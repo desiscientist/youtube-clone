@@ -173,7 +173,7 @@ function FilterBar({ filters }: { filters: SearchFilters }) {
       <div className="grid gap-4 border-t border-border p-4 sm:grid-cols-3">
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+            <p className="mb-2 text-xs font-semibold text-muted">
               {group.label}
             </p>
             <ul className="grid gap-1">

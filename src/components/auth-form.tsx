@@ -3,7 +3,8 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { LoaderCircle, Play } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 
 type AuthFormProps = {
@@ -96,15 +97,10 @@ export function AuthForm({ mode, googleEnabled }: AuthFormProps) {
           className="mb-8 inline-flex items-center gap-2"
           href="/"
         >
-          <span className="grid size-9 place-items-center rounded-xl bg-accent text-white">
-            <Play fill="currentColor" size={18} />
-          </span>
-          <span className="text-xl font-bold tracking-tight">
-            stream<span className="text-accent">box</span>
-          </span>
+          <Logo />
         </Link>
 
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight">
           {isSignup ? "Create your account" : "Welcome back"}
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -185,7 +181,7 @@ export function AuthForm({ mode, googleEnabled }: AuthFormProps) {
 
           {error && (
             <p
-              className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-300"
+              className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
               role="alert"
             >
               {error}

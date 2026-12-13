@@ -39,7 +39,7 @@ export function CommentsSection({ videoId }: { videoId: string }) {
   return (
     <section aria-labelledby="comments-heading" className="mt-6">
       <div className="flex items-center gap-6">
-        <h2 className="text-lg font-bold" id="comments-heading">
+        <h2 className="text-lg font-semibold" id="comments-heading">
           {data ? `${data.total.toLocaleString()} ` : ""}
           {data?.total === 1 ? "Comment" : "Comments"}
         </h2>
@@ -148,7 +148,7 @@ function CommentForm({
   const name = session.user.name || session.user.email || "You";
   return (
     <form className="flex gap-3" onSubmit={submit}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-700 text-sm font-semibold text-white">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-muted text-sm font-medium text-foreground ring-1 ring-border">
         {name.slice(0, 1).toLocaleUpperCase()}
       </span>
       <div className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ function CommentForm({
           rows={focused ? 2 : 1}
           value={content}
         />
-        {error && <p className="mt-1 text-xs text-accent">{error}</p>}
+        {error && <p className="mt-1 text-xs text-danger">{error}</p>}
         {focused && (
           <div className="mt-2 flex justify-end gap-2">
             <Button
@@ -381,7 +381,7 @@ function CommentItem({
           <>
             <button
               aria-expanded={showReplies}
-              className="mt-1 rounded-full px-3 py-1.5 text-sm font-semibold text-sky-600 hover:bg-sky-500/10 dark:text-sky-400"
+              className="mt-1 rounded-full px-3 py-1.5 text-sm font-semibold text-accent hover:bg-accent/10 dark:text-sky-400"
               onClick={() => setShowReplies((value) => !value)}
               type="button"
             >
@@ -457,7 +457,7 @@ function EditCommentForm({
         onChange={(event) => setContent(event.target.value)}
         value={content}
       />
-      {error && <p className="mt-1 text-xs text-accent">{error}</p>}
+      {error && <p className="mt-1 text-xs text-danger">{error}</p>}
       <div className="mt-2 flex justify-end gap-2">
         <Button onClick={onDone} size="sm" type="button" variant="ghost">
           Cancel

@@ -30,7 +30,7 @@ export function RichText({
           case "time":
             return seekable ? (
               <button
-                className="font-medium text-sky-600 hover:underline dark:text-sky-400"
+                className="font-medium text-accent hover:underline"
                 key={index}
                 onClick={() => seekPlayer(token.seconds)}
                 type="button"
@@ -43,7 +43,7 @@ export function RichText({
           case "tag":
             return (
               <Link
-                className="font-medium text-sky-600 hover:underline dark:text-sky-400"
+                className="font-medium text-accent hover:underline"
                 href={`/hashtag/${encodeURIComponent(token.tag)}`}
                 key={index}
               >
@@ -53,7 +53,7 @@ export function RichText({
           case "url":
             return (
               <a
-                className="break-all text-sky-600 hover:underline dark:text-sky-400"
+                className="break-all text-accent hover:underline"
                 href={token.value}
                 key={index}
                 rel="noopener noreferrer nofollow ugc"

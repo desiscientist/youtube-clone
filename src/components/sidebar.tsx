@@ -116,7 +116,7 @@ function NavGroup({
             className={cn(
               "flex min-h-11 items-center gap-5 rounded-xl px-3 text-sm transition-colors hover:bg-surface-muted",
               collapsed &&
-                "min-h-[64px] flex-col justify-center gap-1 px-1 text-[10px]",
+                "min-h-[64px] flex-col justify-center gap-1 px-1 text-[11px]",
               active && "bg-surface-muted font-semibold",
             )}
             href={href}

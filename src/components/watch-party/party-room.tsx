@@ -158,8 +158,8 @@ export function PartyRoom({
     <div className="mx-auto max-w-[1700px] px-4 py-5 sm:px-6">
       <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-            <Users size={14} />
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+            <span className="live-dot" />
             Watch party
           </span>
           <div
@@ -331,7 +331,7 @@ export function PartyRoom({
             </p>
           </div>
 
-          <h1 className="mt-4 text-xl font-bold leading-7 tracking-tight">
+          <h1 className="mt-4 text-xl font-semibold leading-7 tracking-tight">
             <Link className="hover:underline" href={`/watch?v=${video.id}`}>
               {video.title}
             </Link>
@@ -363,19 +363,21 @@ export function PartyEnded({ video }: { video: PartyVideo }) {
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-surface-muted">
           <Users size={26} />
         </span>
-        <h1 className="mt-4 text-xl font-bold">This watch party has ended</h1>
+        <h1 className="mt-4 text-xl font-semibold">
+          This watch party has ended
+        </h1>
         <p className="mt-2 text-sm text-muted">
           The host ended it. You can keep watching on your own.
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <Link
-            className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90"
+            className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground hover:bg-accent/90"
             href={`/watch?v=${video.id}`}
           >
             Keep watching
           </Link>
           <Link
-            className="inline-flex h-10 items-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+            className="inline-flex h-10 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
             href="/"
           >
             Home

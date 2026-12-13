@@ -438,8 +438,7 @@ function ShortActions({
           <span
             className={cn(
               "grid size-12 place-items-center rounded-full bg-surface-muted transition hover:bg-surface-muted/75",
-              action.pressed &&
-                "bg-foreground text-background hover:bg-foreground/90",
+              action.pressed && "bg-accent/15 text-accent hover:bg-accent/20",
             )}
           >
             {action.icon}

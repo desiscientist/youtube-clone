@@ -96,7 +96,7 @@ export function PartyChat({
                 <span className="mr-1.5 font-semibold">
                   {message.user.name}
                   {message.user.id === hostId && (
-                    <span className="ml-1 rounded bg-accent/15 px-1 py-px text-[10px] font-semibold uppercase text-accent">
+                    <span className="ml-1 rounded bg-accent/15 px-1 py-px text-[11px] font-medium text-accent">
                       Host
                     </span>
                   )}
@@ -109,7 +109,7 @@ export function PartyChat({
       </ol>
       <form className="border-t border-border p-3" onSubmit={submit}>
         {error && (
-          <p className="mb-2 text-xs text-accent" role="alert">
+          <p className="mb-2 text-xs text-danger" role="alert">
             {error}
           </p>
         )}
@@ -119,7 +119,7 @@ export function PartyChat({
           </label>
           <input
             autoComplete="off"
-            className="h-10 min-w-0 flex-1 rounded-full border border-border bg-background px-4 text-sm outline-none placeholder:text-muted focus:border-accent"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-4 text-sm outline-none placeholder:text-muted focus:border-accent"
             disabled={disabled}
             id="party-chat-input"
             maxLength={PARTY_CHAT_MAX_LENGTH}

@@ -57,7 +57,7 @@ export default async function PlaylistPage({ params }: PlaylistPageProps) {
                 ? "Public playlist"
                 : "Private playlist"}
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">
             {playlist.name}
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -78,7 +78,7 @@ export default async function PlaylistPage({ params }: PlaylistPageProps) {
         <div className="flex gap-2">
           {items.length > 0 && (
             <Link
-              className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:bg-foreground/85"
+              className="inline-flex h-10 items-center rounded-lg bg-foreground px-5 text-sm font-semibold text-background hover:bg-foreground/85"
               href={`/watch?v=${items[0].videoId}&list=${playlist.id}`}
             >
               <Play className="mr-2" fill="currentColor" size={15} /> Play all

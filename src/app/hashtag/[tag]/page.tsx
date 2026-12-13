@@ -47,7 +47,7 @@ export default async function HashtagPage({ params }: HashtagPageProps) {
           <Hash size={30} />
         </span>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">#{tag}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">#{tag}</h1>
           <p className="mt-1 text-sm text-muted">
             {formatCount(videos.length)}{" "}
             {videos.length === 1 ? "video" : "videos"} ·{" "}

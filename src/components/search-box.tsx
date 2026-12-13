@@ -157,7 +157,7 @@ export function SearchBox({
       ref={container}
       role="search"
     >
-      <div className="relative flex h-10 w-full rounded-l-full border border-border bg-background shadow-inner shadow-black/[0.03] focus-within:border-sky-500">
+      <div className="relative flex h-10 w-full rounded-l-lg border border-border bg-background focus-within:border-accent">
         <input
           aria-activedescendant={
             visible && highlighted >= 0 ? `${listId}-${highlighted}` : undefined
@@ -166,7 +166,7 @@ export function SearchBox({
           aria-controls={listId}
           aria-expanded={visible}
           aria-label="Search videos"
-          className="min-w-0 flex-1 rounded-l-full bg-transparent px-5 text-base outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 rounded-l-lg bg-transparent px-4 text-base outline-none placeholder:text-muted"
           onChange={(event) => {
             setQuery(event.target.value);
             setOpen(true);
@@ -226,7 +226,7 @@ export function SearchBox({
       </div>
       <Button
         aria-label="Search"
-        className="h-10 w-[68px] shrink-0 rounded-l-none rounded-r-full border border-l-0 border-border bg-surface-muted hover:bg-surface-muted/75"
+        className="h-10 w-[68px] shrink-0 rounded-l-none rounded-r-lg border border-l-0 border-border bg-surface-muted hover:bg-surface-muted/75"
         size="icon"
         type="submit"
         variant="ghost"
@@ -241,7 +241,7 @@ export function SearchBox({
           aria-pressed={listening}
           className={cn(
             "ml-3 shrink-0 bg-surface-muted hover:bg-surface-muted/75",
-            listening && "bg-accent text-white hover:bg-accent/90",
+            listening && "bg-accent text-accent-foreground hover:bg-accent/90",
           )}
           onClick={startVoiceSearch}
           size="icon"

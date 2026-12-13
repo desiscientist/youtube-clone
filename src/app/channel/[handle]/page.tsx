@@ -83,7 +83,7 @@ export default async function ChannelPage({ params }: ChannelPageProps) {
             size={112}
           />
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl font-semibold tracking-tight">
               {channel.name}
             </h1>
             <ChannelSubscribe
@@ -95,13 +95,13 @@ export default async function ChannelPage({ params }: ChannelPageProps) {
               ownerAction={
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
                     href="/studio/channel"
                   >
                     <Pencil size={15} /> Customize channel
                   </Link>
                   <Link
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
                     href="/studio"
                   >
                     <Settings size={16} /> Manage videos

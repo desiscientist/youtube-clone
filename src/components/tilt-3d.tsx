@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /** How far the card turns toward the pointer, in degrees. */
-const MAX_TILT = 9;
+const MAX_TILT = 6;
 
 /**
- * Tilts its children in 3D toward the pointer, with a soft light glare.
+ * Tilts its children in 3D toward the pointer.
  * Children marked `data-depth` (e.g. a badge or button) float above the
  * surface. Does nothing on touch screens or with reduced motion (globals.css).
  */
@@ -33,8 +33,6 @@ export function Tilt3D({
       const y = (clientY - box.top) / box.height;
       element.style.setProperty("--tilt-x", `${(0.5 - y) * MAX_TILT * 2}deg`);
       element.style.setProperty("--tilt-y", `${(x - 0.5) * MAX_TILT * 2}deg`);
-      element.style.setProperty("--glare-x", `${x * 100}%`);
-      element.style.setProperty("--glare-y", `${y * 100}%`);
       element.dataset.tilting = "true";
     });
   }
@@ -57,7 +55,6 @@ export function Tilt3D({
         ref={ref}
       >
         {children}
-        <span aria-hidden="true" className="tilt-3d-glare" />
       </div>
     </div>
   );

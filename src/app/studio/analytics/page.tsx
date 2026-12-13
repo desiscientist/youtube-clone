@@ -214,7 +214,7 @@ function MetricTab({
       scroll={false}
     >
       <span className="block text-sm text-muted">{label}</span>
-      <span className="mt-1 block text-2xl font-bold tabular-nums">
+      <span className="mt-1 block text-2xl font-semibold tabular-nums">
         {formatCount(series.total)}
       </span>
       {/* Direction is shown by the arrow and the words, not by colour. */}

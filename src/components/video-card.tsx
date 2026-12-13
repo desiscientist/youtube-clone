@@ -33,7 +33,7 @@ export function VideoCard({
             style={{ backgroundImage: `url("${video.thumbnail}")` }}
           />
           {video.duration && (
-            <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs font-medium text-white">
+            <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 font-mono text-xs tabular-nums text-white">
               {video.duration}
             </span>
           )}
@@ -73,7 +73,7 @@ export function VideoCard({
         </Link>
         <div className="min-w-0 flex-1">
           <MorphLink
-            className="line-clamp-2 text-[15px] font-semibold leading-5 tracking-[-0.15px]"
+            className="line-clamp-2 text-[15px] font-semibold leading-5"
             href={watchHref}
           >
             {video.title}
@@ -159,8 +159,8 @@ export function VideoRow({
             style={{ backgroundImage: `url("${video.thumbnail}")` }}
           />
           {(video.isShort || video.duration) && (
-            <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs font-medium text-white">
-              {video.isShort ? "SHORTS" : video.duration}
+            <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 font-mono text-xs tabular-nums text-white">
+              {video.isShort ? "Short" : video.duration}
             </span>
           )}
           {video.progress !== undefined && (

@@ -69,7 +69,7 @@ export function WatchTogetherButton({
       </Button>
       {error && (
         <span
-          className="absolute left-0 top-full z-10 mt-1.5 w-max max-w-[240px] rounded-lg bg-surface px-2.5 py-1.5 text-xs text-accent shadow-lg ring-1 ring-border"
+          className="absolute left-0 top-full z-10 mt-1.5 w-max max-w-[240px] rounded-lg bg-surface px-2.5 py-1.5 text-xs text-danger shadow-lg ring-1 ring-border"
           id="watch-together-error"
           role="alert"
         >

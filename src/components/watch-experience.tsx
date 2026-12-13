@@ -284,7 +284,7 @@ export function WatchExperience({
                   </p>
                   {isOwner && video.status === "FAILED" && (
                     <Link
-                      className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90"
+                      className="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground hover:bg-accent/90"
                       href="/upload"
                     >
                       Open upload center
@@ -295,7 +295,7 @@ export function WatchExperience({
             )}
 
             <h1
-              className="enter-up mt-4 text-xl font-bold leading-7 tracking-tight sm:text-2xl"
+              className="enter-up mt-4 text-xl font-semibold leading-7 tracking-tight sm:text-2xl"
               style={{ "--enter-i": 1 } as React.CSSProperties}
             >
               {video.title}
@@ -338,7 +338,7 @@ export function WatchExperience({
                 <div className="ml-2">
                   {social.isOwnChannel ? (
                     <Link
-                      className="inline-flex h-9 items-center gap-2 rounded-full bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
+                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-surface-muted px-4 text-sm font-semibold hover:bg-surface-muted/75"
                       href="/studio"
                     >
                       <Pencil size={15} /> Manage video
@@ -418,7 +418,7 @@ export function WatchExperience({
                           onClick={() => seekPlayer(chapter.start)}
                           type="button"
                         >
-                          <span className="block font-medium text-sky-600 dark:text-sky-400">
+                          <span className="block font-medium text-accent">
                             {formatChapterTime(chapter.start)}
                           </span>
                           <span className="line-clamp-2">{chapter.title}</span>

@@ -311,7 +311,7 @@ export function UploadForm() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
       <div className="mb-8">
         <p className="text-sm font-medium text-accent">Creator tools</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">
           Upload a video
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -322,13 +322,13 @@ export function UploadForm() {
       {stage === "ready" ? (
         <section className="rounded-3xl border border-border bg-surface p-6 text-center sm:p-10">
           <CheckCircle2 className="mx-auto text-emerald-500" size={48} />
-          <h2 className="mt-4 text-xl font-bold">Your video is ready</h2>
+          <h2 className="mt-4 text-xl font-semibold">Your video is ready</h2>
           <p className="mt-2 text-sm text-muted">
             Processing finished. You can watch the uploaded video now.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
-              className="inline-flex h-10 items-center justify-center rounded-full bg-accent px-4 text-sm font-medium text-white hover:bg-accent/90"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-foreground hover:bg-accent/90"
               href={`/watch?v=${uploadedVideoId}`}
             >
               Watch video
@@ -392,7 +392,7 @@ export function UploadForm() {
                   <p className="mt-1 text-sm text-muted">
                     MP4, MOV, WebM, MKV, AVI and more · up to 500 MB
                   </p>
-                  <span className="mt-4 inline-flex h-9 items-center rounded-full bg-surface-muted px-4 text-sm font-medium">
+                  <span className="mt-4 inline-flex h-9 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium">
                     Choose file
                   </span>
                 </>
@@ -609,7 +609,7 @@ export function UploadForm() {
 
             {error && (
               <div
-                className="flex gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-300"
+                className="flex gap-2 rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm text-danger"
                 role="alert"
               >
                 <AlertCircle className="mt-0.5 shrink-0" size={17} />

@@ -176,7 +176,7 @@ export function PlaylistPanel({ playlist }: { playlist: WatchPlaylist }) {
                 style={{ backgroundImage: `url("${item.thumbnail}")` }}
               >
                 {item.duration && (
-                  <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 text-[10px] text-white">
+                  <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 font-mono text-[11px] tabular-nums text-white">
                     {item.duration}
                   </span>
                 )}

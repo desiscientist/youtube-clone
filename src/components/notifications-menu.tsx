@@ -79,7 +79,7 @@ export function NotificationsMenu({ signedIn }: { signedIn: boolean }) {
       >
         <Bell size={20} />
         {unread > 0 && (
-          <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full border border-background bg-accent px-1 text-[10px] font-semibold leading-4 text-white">
+          <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full border border-background bg-accent px-1 text-[11px] font-semibold leading-4 text-accent-foreground">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

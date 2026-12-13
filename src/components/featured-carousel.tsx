@@ -98,14 +98,14 @@ export function FeaturedCarousel({ videos }: { videos: VideoCardData[] }) {
                 >
                   <SlideImage video={video} />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 pt-16 text-white sm:p-6 sm:pt-24">
-                    <span className="line-clamp-2 max-w-[90%] text-lg font-bold leading-tight sm:text-2xl lg:text-3xl">
+                    <span className="line-clamp-2 max-w-[90%] text-lg font-semibold leading-tight sm:text-2xl lg:text-3xl">
                       {video.title}
                     </span>
                     <span className="mt-1.5 block text-xs text-white/80 sm:text-sm">
                       {video.channel} · {video.views} · {video.posted}
                     </span>
                   </span>
-                  <span className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-accent text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-accent text-accent-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Play fill="currentColor" size={20} />
                   </span>
                 </MorphLink>
@@ -155,7 +155,7 @@ export function FeaturedCarousel({ videos }: { videos: VideoCardData[] }) {
           >
             <span
               className={cn(
-                "block h-1.5 rounded-full transition-all duration-300",
+                "block h-1.5 rounded-full transition-colors duration-300",
                 index === active ? "w-6 bg-accent" : "w-1.5 bg-muted/50",
               )}
             />

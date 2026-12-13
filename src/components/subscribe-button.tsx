@@ -47,7 +47,7 @@ export function SubscribeButton({
     <button
       aria-pressed={subscribed}
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition disabled:opacity-60",
+        "inline-flex h-9 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition disabled:opacity-60",
         subscribed
           ? "bg-surface-muted text-foreground hover:bg-surface-muted/75"
           : "bg-foreground text-background hover:bg-foreground/85",

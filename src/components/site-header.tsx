@@ -7,7 +7,6 @@ import { signOut, useSession } from "next-auth/react";
 import {
   LogOut,
   Menu,
-  Play,
   Plus,
   Search,
   Settings,
@@ -15,6 +14,7 @@ import {
   Tv,
   UserRound,
 } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { NotificationsMenu } from "@/components/notifications-menu";
 import { SearchBox } from "@/components/search-box";
 import { Button } from "@/components/ui/button";
@@ -74,18 +74,10 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
         </Button>
         <a
           aria-label="StreamBox home"
-          className="flex items-center gap-2"
+          className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
           href="/"
         >
-          <span className="grid size-9 place-items-center rounded-xl bg-accent text-white shadow-sm shadow-accent/25">
-            <Play fill="currentColor" size={18} strokeWidth={2.5} />
-          </span>
-          <span className="text-[20px] font-bold tracking-[-0.8px]">
-            stream<span className="text-accent">box</span>
-          </span>
-          <span className="hidden self-start pt-0.5 text-[10px] text-muted sm:inline">
-            beta
-          </span>
+          <Logo />
         </a>
       </div>
 
@@ -113,7 +105,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
         {session ? (
           <>
             <Link
-              className="hidden h-9 items-center gap-1.5 rounded-full bg-surface-muted px-3 text-sm font-medium hover:bg-surface-muted/75 md:inline-flex"
+              className="hidden h-9 items-center gap-1.5 rounded-lg bg-surface-muted px-3 text-sm font-medium hover:bg-surface-muted/75 md:inline-flex"
               href="/upload"
             >
               <Plus size={19} />
@@ -129,7 +121,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
           </>
         ) : (
           <Link
-            className="hidden h-9 items-center gap-1.5 rounded-full bg-surface-muted px-3 text-sm font-medium hover:bg-surface-muted/75 md:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-lg bg-surface-muted px-3 text-sm font-medium hover:bg-surface-muted/75 md:inline-flex"
             href="/login"
           >
             <Plus size={19} />
@@ -142,9 +134,9 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
           <summary
             aria-label="Open account menu"
             className={cn(
-              "grid size-9 cursor-pointer list-none place-items-center rounded-full text-sm font-semibold text-white outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden",
+              "grid size-9 cursor-pointer list-none place-items-center rounded-full text-sm font-medium outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden",
               session
-                ? "bg-gradient-to-br from-indigo-400 to-violet-700"
+                ? "bg-surface-muted text-foreground ring-1 ring-border"
                 : "bg-surface-muted text-foreground",
             )}
           >
@@ -154,7 +146,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
             {session ? (
               <>
                 <div className="flex items-center gap-3 border-b border-border px-2 pb-3">
-                  <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-700 font-semibold text-white">
+                  <span className="grid size-10 place-items-center rounded-full bg-surface-muted font-medium text-foreground ring-1 ring-border">
                     {avatarInitial}
                   </span>
                   <div className="min-w-0">
@@ -196,7 +188,7 @@ export function SiteHeader({ initialQuery, onSidebarToggle }: SiteHeaderProps) {
                   Sign in to create a channel and personalize your experience.
                 </p>
                 <Link
-                  className="mt-4 inline-flex h-9 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-surface-muted"
+                  className="mt-4 inline-flex h-9 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-surface-muted"
                   href="/login"
                 >
                   Sign in

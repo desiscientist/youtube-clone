@@ -118,7 +118,7 @@ export function HomeFeed({
               className={cn(
                 "shrink-0 rounded-lg bg-surface-muted px-3 py-1.5 text-sm font-medium transition-colors hover:bg-surface-muted/75",
                 active === item &&
-                  "bg-foreground text-background hover:bg-foreground/90",
+                  "bg-accent/15 text-accent hover:bg-accent/20",
               )}
               href={
                 item === "All" ? "/" : `/?category=${encodeURIComponent(item)}`
@@ -150,7 +150,7 @@ export function HomeFeed({
         aria-label="Recommended videos"
         className="px-4 pt-6 sm:px-6 sm:pt-7 xl:px-8"
       >
-        <h1 className="mb-5 text-xl font-bold tracking-tight">
+        <h1 className="mb-5 text-xl font-semibold tracking-tight">
           {active === "All" ? "For you" : active}
         </h1>
 
@@ -189,12 +189,12 @@ export function HomeFeed({
               <p className="text-lg font-semibold">No videos found</p>
               <p className="mt-2 text-sm text-muted">
                 {active === "All"
-                  ? "Nobody has published a video yet. Be the first!"
+                  ? "Nobody has published a video yet"
                   : "Nothing in this category yet. Try another one."}
               </p>
               {active !== "All" && (
                 <Link
-                  className="mt-5 inline-flex h-10 items-center rounded-full bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
+                  className="mt-5 inline-flex h-10 items-center rounded-lg bg-surface-muted px-4 text-sm font-medium hover:bg-surface-muted/75"
                   href="/"
                 >
                   Show all videos

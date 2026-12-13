@@ -62,7 +62,7 @@ export function ReportActions({
           <Trash2 size={16} /> Remove {kind}
         </Button>
       )}
-      {error && <p className="text-sm text-accent">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </div>
   );
 }

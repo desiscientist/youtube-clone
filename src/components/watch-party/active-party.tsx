@@ -131,15 +131,19 @@ export function ActivePartyCard() {
         </span>
       </Link>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1 truncate whitespace-nowrap text-xs font-semibold text-accent">
-          {isHost && <Crown aria-hidden="true" size={12} />}
+        <p className="flex items-center gap-1.5 truncate whitespace-nowrap text-xs font-medium text-accent">
+          {isHost ? (
+            <Crown aria-hidden="true" size={12} />
+          ) : (
+            <span className="live-dot" />
+          )}
           {isHost ? "Your watch party" : "Watch party"}
           <span className="sr-only">, {watching} watching</span>
         </p>
         <p className="truncate text-sm font-medium">{party.title}</p>
       </div>
       <Link
-        className="inline-flex h-8 shrink-0 items-center rounded-full bg-accent px-3 text-xs font-semibold text-white hover:bg-accent/90"
+        className="inline-flex h-8 shrink-0 items-center rounded-lg bg-accent px-3 text-xs font-semibold text-accent-foreground hover:bg-accent/90"
         href={`/party/${party.code}`}
       >
         Return

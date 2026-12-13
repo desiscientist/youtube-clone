@@ -41,7 +41,7 @@ const visibilityLabels = {
 const statusStyles = {
   READY: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
   PROCESSING: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  FAILED: "bg-accent/15 text-accent",
+  FAILED: "bg-danger/15 text-danger",
 } as const;
 
 export function StudioVideoTable({ videos }: { videos: StudioVideo[] }) {
@@ -125,7 +125,7 @@ function StudioRow({
             style={{ backgroundImage: `url("${video.thumbnail}")` }}
           />
           {video.duration && (
-            <span className="absolute bottom-1.5 right-1.5 rounded bg-black/80 px-1 text-[11px] font-medium text-white">
+            <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1 font-mono text-[11px] tabular-nums text-white">
               {video.duration}
             </span>
           )}
@@ -267,7 +267,7 @@ function EditForm({
   }
 
   const field =
-    "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-sky-500";
+    "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent";
 
   return (
     <form
@@ -323,7 +323,7 @@ function EditForm({
           </select>
         </label>
       </div>
-      {error && <p className="text-sm text-accent">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <div className="flex justify-end gap-2">
         <Button onClick={onDone} size="sm" type="button" variant="ghost">
           Cancel

@@ -182,13 +182,13 @@ export function ReportDialog({
           <label className="mt-4 grid gap-1 text-sm">
             <span className="text-muted">Details (optional)</span>
             <textarea
-              className="min-h-20 rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-sky-500"
+              className="min-h-20 rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent"
               maxLength={500}
               onChange={(event) => setDetails(event.target.value)}
               value={details}
             />
           </label>
-          {error && <p className="mt-3 text-sm text-accent">{error}</p>}
+          {error && <p className="mt-3 text-sm text-danger">{error}</p>}
           <div className="mt-5 flex justify-end gap-2">
             <Button onClick={onClose} type="button" variant="ghost">
               Cancel

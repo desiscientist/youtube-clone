@@ -49,8 +49,9 @@ export function ShortsShelf({
 
   return (
     <section aria-label={title} className="mb-10 border-b border-border pb-8">
-      <h2 className="mb-4 flex items-center gap-2 text-lg font-bold">
-        <PlaySquare className="text-accent" size={22} /> {title}
+      <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+        <PlaySquare className="text-muted" size={20} strokeWidth={1.75} />{" "}
+        {title}
       </h2>
       <div className="relative">
         <ul
