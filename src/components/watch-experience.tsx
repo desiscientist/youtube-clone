@@ -215,35 +215,42 @@ export function WatchExperience({
         >
           <div className="min-w-0">
             {video.status === "READY" ? (
-              <div className="relative">
-                <VideoPlayer
-                  autoPlay
-                  captionsUrl={video.captionsUrl}
-                  hlsUrl={video.hlsUrl}
-                  onEnded={() => setEnded(true)}
-                  onPlay={() => {
-                    setEnded(false);
-                    void recordView();
-                  }}
-                  onProgress={saveProgress}
-                  onTheaterChange={setTheater}
-                  chapters={chapters}
-                  onLeave={({ time, playing }) => {
-                    // Still playing when leaving the page: keep going small.
-                    if (!playing) return;
-                    openMiniPlayer({
-                      videoId: video.id,
-                      title: video.title,
-                      channel: video.channelName,
-                      src: video.videoUrl,
-                      time,
-                    });
-                  }}
-                  sourceUrl={video.videoUrl}
-                  sources={sources}
-                  startAt={resumeFrom}
-                  title={video.title}
+              <div className="player-stage relative isolate">
+                <div
+                  aria-hidden="true"
+                  className="player-glow"
+                  style={{ backgroundImage: `url("${video.thumbnailUrl}")` }}
                 />
+                <div className="player-rise">
+                  <VideoPlayer
+                    autoPlay
+                    captionsUrl={video.captionsUrl}
+                    hlsUrl={video.hlsUrl}
+                    onEnded={() => setEnded(true)}
+                    onPlay={() => {
+                      setEnded(false);
+                      void recordView();
+                    }}
+                    onProgress={saveProgress}
+                    onTheaterChange={setTheater}
+                    chapters={chapters}
+                    onLeave={({ time, playing }) => {
+                      // Still playing when leaving the page: keep going small.
+                      if (!playing) return;
+                      openMiniPlayer({
+                        videoId: video.id,
+                        title: video.title,
+                        channel: video.channelName,
+                        src: video.videoUrl,
+                        time,
+                      });
+                    }}
+                    sourceUrl={video.videoUrl}
+                    sources={sources}
+                    startAt={resumeFrom}
+                    title={video.title}
+                  />
+                </div>
                 {ended && autoplay && next && (
                   <UpNextOverlay
                     next={next}

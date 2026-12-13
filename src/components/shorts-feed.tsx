@@ -84,6 +84,38 @@ export function ShortsFeed({
     setCommentsFor(null);
   }, [active, shorts]);
 
+  // Fold each Short in 3D by how far it sits from the middle of the feed:
+  // -1 is a full screen above, 1 a full screen below (see .short-3d).
+  useEffect(() => {
+    const root = scroller.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      const height = root.clientHeight || 1;
+      root.querySelectorAll<HTMLElement>("[data-index]").forEach((item) => {
+        const shift = Math.max(
+          -1,
+          Math.min(1, (item.offsetTop - root.scrollTop) / height),
+        );
+        item.style.setProperty("--shift", shift.toFixed(3));
+        item.style.setProperty("--shift-abs", Math.abs(shift).toFixed(3));
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    apply();
+    root.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      root.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [shorts.length]);
+
   const scrollTo = useCallback((index: number) => {
     const target = scroller.current?.querySelector(`[data-index="${index}"]`);
     target?.scrollIntoView({ behavior: "smooth" });
@@ -92,34 +124,36 @@ export function ShortsFeed({
   return (
     <div className="relative flex">
       <div
-        className="scrollbar-hidden h-[calc(100dvh-64px-64px)] flex-1 snap-y snap-mandatory overflow-y-scroll md:h-[calc(100dvh-64px)]"
+        className="scrollbar-hidden relative h-[calc(100dvh-64px-64px)] flex-1 snap-y snap-mandatory overflow-y-scroll md:h-[calc(100dvh-64px)]"
         ref={scroller}
       >
         {shorts.map((short, index) => (
           <section
             aria-label={short.title}
-            className="flex h-full snap-start snap-always items-center justify-center gap-4 py-3"
+            className="short-stage h-full snap-start snap-always py-3"
             data-index={index}
             key={short.id}
           >
-            <ShortPlayer
-              active={index === active}
-              muted={muted}
-              onAutoplayMuted={() => setMuted(true)}
-              onToggleMute={() => setMuted((value) => !value)}
-              short={short}
-              signedIn={signedIn}
-            />
-            <ShortActions
-              commentsOpen={commentsFor === short.id}
-              onToggleComments={() =>
-                setCommentsFor((current) =>
-                  current === short.id ? null : short.id,
-                )
-              }
-              short={short}
-              signedIn={signedIn}
-            />
+            <div className="short-3d flex h-full items-center justify-center gap-4">
+              <ShortPlayer
+                active={index === active}
+                muted={muted}
+                onAutoplayMuted={() => setMuted(true)}
+                onToggleMute={() => setMuted((value) => !value)}
+                short={short}
+                signedIn={signedIn}
+              />
+              <ShortActions
+                commentsOpen={commentsFor === short.id}
+                onToggleComments={() =>
+                  setCommentsFor((current) =>
+                    current === short.id ? null : short.id,
+                  )
+                }
+                short={short}
+                signedIn={signedIn}
+              />
+            </div>
           </section>
         ))}
       </div>

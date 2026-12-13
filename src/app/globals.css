@@ -146,6 +146,61 @@ button {
     filter 0.7s;
 }
 
+/* Watch page: the player rises into place over a glow of its thumbnail. */
+.player-stage {
+  perspective: 1600px;
+}
+
+.player-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 6% 3% -4%;
+  z-index: -1;
+  border-radius: 40px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(60px) saturate(1.5);
+  opacity: 0.5;
+  transform: scale(1.04);
+}
+
+:root:not(.dark) .player-glow {
+  opacity: 0.35;
+}
+
+.player-rise {
+  border-radius: 16px;
+  box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.75);
+  transform-origin: 50% 100%;
+  animation: player-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes player-rise {
+  from {
+    opacity: 0;
+    transform: rotateX(14deg) translateY(32px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shorts: each Short folds away like a cube face as it scrolls off. */
+.short-stage {
+  --shift: 0;
+  --shift-abs: 0;
+  perspective: 1200px;
+}
+
+.short-3d {
+  transform-origin: 50% calc(50% - var(--shift) * 50%);
+  transform: rotateX(calc(var(--shift) * -34deg))
+    scale(calc(1 - var(--shift-abs) * 0.12));
+  opacity: calc(1 - var(--shift-abs) * 0.55);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
